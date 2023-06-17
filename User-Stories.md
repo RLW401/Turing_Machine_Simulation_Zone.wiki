@@ -17,10 +17,13 @@
 
 1. As a user, I want to create machine instructions for my Turing machine by specifying the current state and the scanned symbol that trigger the instruction, allowing me to define the behavior of the machine.
 2. As a user, I want to specify the next state that the machine transitions to, determining the progress of the computation.
-3. As a user, I want to define the symbol to be printed on the scanned square, ensuring it belongs to the machine's alphabet or the blank symbol.
-4. As a user, I want to specify the head movement, allowing it to move to the square immediately to the left, the right, or remain on the current square for the next step of the computation.
-5. As a user, I want the ability to update any of the properties of my machine instructions, enabling me to refine and modify the behavior of my Turing machine.
-6. As a user, I want to delete any machine instruction associated with a Turing machine I own, providing flexibility to remove unnecessary or incorrect instructions.
+3. As a user, I want to define the symbol to be printed on the scanned square, ensuring it belongs to the machine's alphabet or else is the blank symbol.
+4. As a user, I want to specify the head movement, allowing it to move to the square immediately to the left, the right, or remain on the current square for the next step of the computation. The only case in which I want the head to stop moving is if the next state of the machine is the halting state. 
+
+### Editing Machine Instructions
+
+1. As a user, I want the ability to update any of the properties of my machine instructions, enabling me to refine and modify the behavior of my Turing machine.
+2. As a user, I want to delete any machine instruction associated with a Turing machine I own, providing flexibility to remove unnecessary or incorrect instructions.
 
 ### Collaborations
 
