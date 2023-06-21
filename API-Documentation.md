@@ -62,8 +62,8 @@ Returns the information about the user that is currently logged in.
     {
       "user": {
         "id": 1,
-        "first_name": "John",
-        "last_name": "Smith",
+        "firstName": "John",
+        "lastName": "Smith",
         "email": "john.smith@gmail.com",
         "username": "JohnSmith"
       }
@@ -102,8 +102,8 @@ information.
     {
       "user": {
         "id": 1,
-        "first_name": "John",
-        "last_name": "Smith",
+        "firstName": "John",
+        "lastName": "Smith",
         "email": "john.smith@gmail.com",
         "username": "JohnSmith"
       }
@@ -158,8 +158,8 @@ user's information.
 
     ```json
     {
-      "first_name": "John",
-      "last_name": "Smith",
+      "firstName": "John",
+      "lastName": "Smith",
       "email": "john.smith@gmail.com",
       "username": "JohnSmith",
       "password": "secretPassword"
@@ -176,8 +176,8 @@ user's information.
     ```json
     {
       "id": 1,
-      "first_name": "John",
-      "last_name": "Smith",
+      "firstName": "John",
+      "lastName": "Smith",
       "email": "john.smith@gmail.com",
       "username": "JohnSmith"
     }
@@ -231,15 +231,71 @@ user's information.
       "errors": {
         "email": "Invalid email",
         "username": "Username is required",
-        "first_name": "First name is required",
-        "last_name": "Last name is required"
+        "firstName": "First name is required",
+        "lastName": "Last name is required"
       }
     }
     ```
 
 ## Turing Machines
 
-### Get all Public Turing Machines
+### Get all public Turing machines
+
+Returns all the Turing machines with a public attribute of true. 
+
+* Require Authentication: true
+* Require Authorization: false
+* Request
+  * Method: GET
+  * URL: /api/turing-machines/public
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Turing_Machines":[
+        {
+          "id": 1,
+          "ownerId": null,
+          "collaboratorId": null,
+          "name": "print one zero",
+          "notes": "prints a single '0' and then halts",
+          "public": true,
+          "initTape": "",
+          "tape": null,
+          "alphabet": "0",
+          "blankSymbol": "#",
+          "states": "q0|q1|qh",
+          "initState": "q0",
+          "currentState": null,
+          "haltingState": "qh",
+          "headPos": null,
+        },
+        {
+          "id": 2,
+          "ownerId": null,
+          "collaboratorId": null,
+          "name": "binary inverter",
+          "notes": "flip all the bits in a binary input string from 0 to 1 and vice versa",
+          "public": true,
+          "initTape": "10001100101001",
+          "tape": null,
+          "alphabet": "01",
+          "blankSymbol": "#",
+          "states": "flip|rewind|qh",
+          "initState": "flip",
+          "currentState": null,
+          "haltingState": "qh",
+          "headPos": null,
+        }
+      ]
+    }
+    ```
 
 ### Get all Turing Machines owned by a user by user_id
 
@@ -254,6 +310,35 @@ user's information.
 ## Machine Instructions
 
 ### Get all instructions for a Turing Machine by turing_machine_id
+
+Returns all the machine instructions associated with a particular Turing machine
+
+* Require Authentication: true
+* Require Authorization: false
+* Request
+  * Method: GET
+  * URL: /api/turing-machines/public
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Machine_Instructions":[
+        {
+          "id": 1,
+          "machine_id": 2,
+
+        },
+        {
+        },
+      ]
+    }
+    ```
 
 ### Create new machine instruction
 
