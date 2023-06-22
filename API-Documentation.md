@@ -303,7 +303,7 @@ Returns all the Turing machines with a public attribute of true.
 * Require Authorization: true
 * Request
   * Method: GET
-  * URL: /api/turing-machines/public
+  * URL: /api/turing-machines/by-user/{userId}
   * Body: none
 
 * Successful Response
@@ -444,11 +444,195 @@ Returns all the Turing machines with a public attribute of true.
     }
     ```
 
-### Create a Turing Machine
+### Create a Turing machine
+
+Creates and returns a new Turing machine.
+
+* Require Authentication: true
+* Require Authorization: false
+* Request
+  * Method: POST
+  * URL: /api/turing-machines
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "ownerId": 1,
+      "name": "Zero function",
+      "notes": "erases the tape and prints 0",
+      "initTape": "10001100101001",
+      "alphabet": "01",
+      "blankSymbol": "#",
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 4,
+      "ownerId": 1,
+      "name": "Zero function",
+      "notes": "erases the tape and prints 0",
+      "public": false,
+      "initTape": "10001100101001",
+      "alphabet": "01",
+      "blankSymbol": "#",
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "ownerId": "owner not found",
+        "name": "name must be at least two characters long",
+        "initTape": "all tape symbols must be either elements of the alphabet or the chosen blank symbol",
+        "alphabet": "alphabet cannot be empty and cannot include the chosen blank symbol",
+        "blankSymbol": "blank symbol must be one of the following: '#', ' ', '0'",
+      }
+    }
+    ```
 
 ### Update a Turing Machine
 
+Updates and returns an existing Turing machine.
+
+* Require Authentication: true
+* Require Authorization: Current user must own Turing machine or have been granted collaboration access by the owner. 
+* Request
+  * Method: PUT
+  * URL: /api/turing-machines/{machineId}
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "collaboratorId": 2,
+      "name": "Zero function",
+      "notes": "erases the tape and prints 0",
+      "initTape": "10001100101001",
+      "tape": "0"
+      "alphabet": "01",
+      "blankSymbol": "#",
+      "states": "erase|print|qh",
+      "initState": "erase",
+      "currentState": "qh",
+      "haltingState": "qh",
+      "headPos": 0,    
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 4,
+      "ownerId": 1,
+      "collaboratorId": 2,
+      "name": "Zero function",
+      "notes": "erases the tape and prints 0",
+      "initTape": "10001100101001",
+      "tape": "0"
+      "alphabet": "01",
+      "blankSymbol": "#",
+      "states": "erase|print|qh",
+      "initState": "erase",
+      "currentState": "qh",
+      "haltingState": "qh",
+      "headPos": 0,    
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "ownerId": "owner not found",
+        "name": "name must be at least two characters long",
+        "initTape": "all tape symbols must be either elements of the alphabet or the chosen blank symbol",
+        "alphabet": "alphabet cannot be empty and cannot include the chosen blank symbol",
+        "blankSymbol": "blank symbol must be one of the following: '#', ' ', '0'",
+      }
+    }
+    ```
+
+* Error response: Couldn't find a Turing machine with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Turing machine couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
 ### Delete a Turing Machine
+
+Deletes an existing Turing machine.
+
+* Require Authentication: true
+* Require proper authorization: Turing machine must be owned by current user
+* Request
+  * Method: DELETE
+  * URL: /api/turing-machines/{machineId}
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+* Error response: Couldn't find a Turing machine with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Turing machine couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+
 
 ## Machine Instructions
 
@@ -457,7 +641,7 @@ Returns all the Turing machines with a public attribute of true.
 Returns all the machine instructions associated with a particular Turing machine
 
 * Require Authentication: true
-* Require Authorization: false
+* Require Authorization: true
 * Request
   * Method: GET
   * URL: /api/turing-machines/{machine_id}/machineInstructions
