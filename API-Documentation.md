@@ -309,7 +309,7 @@ Returns all the Turing machines with a public attribute of true.
 
 ## Machine Instructions
 
-### Get all instructions for a Turing Machine by turing_machine_id
+### Get all instructions for a Turing Machine by turingMachineId
 
 Returns all the machine instructions associated with a particular Turing machine
 
@@ -317,7 +317,7 @@ Returns all the machine instructions associated with a particular Turing machine
 * Require Authorization: false
 * Request
   * Method: GET
-  * URL: /api/turing-machines/public
+  * URL: /api/turing-machines/{machine_id}/machineInstructions
   * Body: none
 
 * Successful Response
@@ -331,10 +331,57 @@ Returns all the machine instructions associated with a particular Turing machine
       "Machine_Instructions":[
         {
           "id": 1,
-          "machine_id": 2,
-
+          "machineId": 2,
+          "currentState": "flip",
+          "scannedSymbol": "0",
+          "nextState": "flip",
+          "printSymbol": "1",
+          "headMove": 1,
         },
         {
+          "id": 2,
+          "machineId": 2,
+          "currentState": "flip",
+          "scannedSymbol": "1",
+          "nextState": "flip",
+          "printSymbol": "0",
+          "headMove": 1,
+        },
+        {
+          "id": 3,
+          "machineId": 2,
+          "currentState": "flip",
+          "scannedSymbol": "#",
+          "nextState": "rewind",
+          "printSymbol": "#",
+          "headMove": -1,
+        },
+        {
+          "id": 4,
+          "machineId": 2,
+          "currentState": "rewind",
+          "scannedSymbol": "0",
+          "nextState": "rewind",
+          "printSymbol": "0",
+          "headMove": -1,
+        },
+        {
+          "id": 5,
+          "machineId": 2,
+          "currentState": "rewind",
+          "scannedSymbol": "1",
+          "nextState": "rewind",
+          "printSymbol": "1",
+          "headMove": -1,
+        },
+        {
+          "id": 6,
+          "machineId": 2,
+          "currentState": "rewind",
+          "scannedSymbol": "#",
+          "nextState": "qh",
+          "printSymbol": "#",
+          "headMove": 1,
         },
       ]
     }
