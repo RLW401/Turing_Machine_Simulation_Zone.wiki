@@ -300,7 +300,7 @@ Returns all the Turing machines with a public attribute of true.
 ### Get all Turing Machines owned by a user by userId
 
 * Require Authentication: true
-* Require Authorization: true
+* Require Authorization: userId must belong to the current user or to a user that has added the current user as a collaborator. 
 * Request
   * Method: GET
   * URL: /api/turing-machines/by-user/{userId}
@@ -578,6 +578,11 @@ Updates and returns an existing Turing machine.
         "initTape": "all tape symbols must be either elements of the alphabet or the chosen blank symbol",
         "alphabet": "alphabet cannot be empty and cannot include the chosen blank symbol",
         "blankSymbol": "blank symbol must be one of the following: '#', ' ', '0'",
+        "states": "must have at least one state",
+        "initState": "initial state must be specified",
+        "currentState": "current state must be a member of the set of states",
+        "haltingState": "halting state must be a member of the set of states and cannot be the initial state",
+        "headPos": "head position must be an integer between 0 and (length of current tape - 1)",
       }
     }
     ```
@@ -631,8 +636,6 @@ Deletes an existing Turing machine.
       "statusCode": 404
     }
     ```
-
-
 
 ## Machine Instructions
 
@@ -714,8 +717,164 @@ Returns all the machine instructions associated with a particular Turing machine
     }
     ```
 
-### Create new machine instruction
+### Create machine instruction
+
+Creates and returns a new line of Turing machine instructions.
+
+* Require Authentication: true
+* Require Authorization: User must either own the Turing machine to which the instruction will be added, or else have been added as a collaborator by the owner of that machine. 
+* Request
+  * Method: POST
+  * URL: /api/turing-machines/{machineId}/machine-instructions
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "machineId": 2,
+      "currentState": "flip",
+      "scannedSymbol": "0",
+      "nextState": "flip",
+      "printSymbol": "1",
+      "headMove": 1,
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "machineId": 2,
+      "currentState": "flip",
+      "scannedSymbol": "0",
+      "nextState": "flip",
+      "printSymbol": "1",
+      "headMove": 1,
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "currentState": "current state must be at least two characters long",
+        "scannedSymbol": "scanned symbol must be exactly one character",
+        "nextState": "next state must be at least two characters long",
+        "printSymbol": "print symbol must be exactly one character",
+        "headMove": "head move must be an integer from -1 to 1",
+      }
+    }
+    ```
 
 ### Update machine instruction
 
+Edits and returns a line of Turing machine instructions.
+
+* Require Authentication: true
+* Require Authorization: Current user must either own the Turing machine to which the instruction will be added, or else have been added as a collaborator by the owner of that machine. 
+* Request
+  * Method: PUT
+  * URL: /api/machine-instructions/{instructionId}
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "machineId": 2,
+      "currentState": "flip",
+      "scannedSymbol": "0",
+      "nextState": "flip",
+      "printSymbol": "1",
+      "headMove": 1,
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "machineId": 2,
+      "currentState": "flip",
+      "scannedSymbol": "0",
+      "nextState": "flip",
+      "printSymbol": "1",
+      "headMove": 1,
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "currentState": "current state must be at least two characters long",
+        "scannedSymbol": "scanned symbol must be exactly one character",
+        "nextState": "next state must be at least two characters long",
+        "printSymbol": "print symbol must be exactly one character",
+        "headMove": "head move must be an integer from -1 to 1",
+      }
+    }
+    ```
+
 ### Delete Machine Instruction
+
+Deletes an existing line of Turing machine instructions.
+
+* Require Authentication: true
+* Require proper authorization: Current user must either own the Turing machine from which the instruction will be deleted, or else have been added as a collaborator by the owner of that machine. 
+* Request
+  * Method: DELETE
+  * URL: /api/machine-instructions/{instructionId}
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+* Error response: Couldn't find a machine instruction with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "machine instruction couldn't be found",
+      "statusCode": 404
+    }
+    ```
