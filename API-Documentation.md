@@ -297,9 +297,152 @@ Returns all the Turing machines with a public attribute of true.
     }
     ```
 
-### Get all Turing Machines owned by a user by user_id
+### Get all Turing Machines owned by a user by userId
 
-### Get a Turing Machine by turing_machine_id
+* Require Authentication: true
+* Require Authorization: true
+* Request
+  * Method: GET
+  * URL: /api/turing-machines/public
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Turing_Machines":[
+        {
+          "id": 3,
+          "ownerId": 1,
+          "collaboratorId": null,
+          "name": "mod2",
+          "notes": "Scans a binary number from left to right. Halts scanning either a zero or a one on an otherwise blank tape depending on whether the number is even or odd, respectively. If the tape is initially blank the machine will print a zero and halt.",
+          "public": false,
+          "initTape": "10001100101001",
+          "tape": null,
+          "alphabet": "01",
+          "blankSymbol": "#",
+          "states": "LastDig0|LastDig1|qh",
+          "initState": "LastDig0",
+          "currentState": null,
+          "haltingState": "qh",
+          "headPos": null,
+        },
+        {
+          "id": 4,
+          "ownerId": 1,
+          "collaboratorId": null,
+          "name": "Zero function",
+          "notes": "erases the tape and prints 0",
+          "public": false,
+          "initTape": "10001100101001",
+          "tape": null,
+          "alphabet": "01",
+          "blankSymbol": "#",
+          "states": "erase|print|qh",
+          "initState": "erase",
+          "currentState": null,
+          "haltingState": "qh",
+          "headPos": null,
+        }
+      ]
+    }
+    ```
+
+### Get a Turing Machine by machineId
+
+* Require Authentication: true
+* Require Authorization: true
+* Request
+  * Method: GET
+  * URL: /api/turing-machines/{machineId}
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 3,
+      "ownerId": 1,
+      "collaboratorId": null,
+      "name": "mod2",
+      "notes": "Scans a binary number from left to right. Halts scanning either a zero or a one on an otherwise blank tape depending on whether the number is even or odd, respectively. If the tape is initially blank the machine will print a zero and halt.",
+      "public": false,
+      "initTape": "10001100101001",
+      "tape": null,
+      "alphabet": "01",
+      "blankSymbol": "#",
+      "states": "LastDig0|LastDig1|qh",
+      "initState": "LastDig0",
+      "currentState": null,
+      "haltingState": "qh",
+      "headPos": null,
+      "Machine_Instructions":[
+        {
+          "id": 7,
+          "machineId": 3,
+          "currentState": "LastDig0",
+          "scannedSymbol": "0",
+          "nextState": "LastDig0",
+          "printSymbol": "#",
+          "headMove": 1,
+        },
+        {
+          "id": 8,
+          "machineId": 3,
+          "currentState": "LastDig0",
+          "scannedSymbol": "1",
+          "nextState": "LastDig1",
+          "printSymbol": "#",
+          "headMove": 1,
+        },
+        {
+          "id": 9,
+          "machineId": 3,
+          "currentState": "LastDig1",
+          "scannedSymbol": "0",
+          "nextState": "LastDig0",
+          "printSymbol": "#",
+          "headMove": 1,
+        },
+        {
+          "id": 10,
+          "machineId": 3,
+          "currentState": "LastDig1",
+          "scannedSymbol": "1",
+          "nextState": "LastDig1",
+          "printSymbol": "#",
+          "headMove": 1,
+        },
+        {
+          "id": 11,
+          "machineId": 3,
+          "currentState": "LastDig0",
+          "scannedSymbol": "#",
+          "nextState": "qh",
+          "printSymbol": "0",
+          "headMove": 0,
+        },
+        {
+          "id": 12,
+          "machineId": 3,
+          "currentState": "LastDig1",
+          "scannedSymbol": "#",
+          "nextState": "qh",
+          "printSymbol": "1",
+          "headMove": 0,
+        },
+      ],
+    }
+    ```
 
 ### Create a Turing Machine
 
