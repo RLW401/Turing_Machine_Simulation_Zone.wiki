@@ -337,7 +337,7 @@ Returns all the Turing machines with a public attribute of true.
           "ownerId": 1,
           "collaboratorId": null,
           "name": "Zero function",
-          "notes": "erases the tape and prints 0",
+          "notes": "erases the tape and prints 0. This implementation uses three internal states: erase, print, and the halting state, qh. Can you see how to implement the same function using only two internal states?",
           "public": false,
           "initTape": "10001100101001",
           "tape": null,
@@ -461,7 +461,7 @@ Creates and returns a new Turing machine.
     {
       "ownerId": 1,
       "name": "Zero function",
-      "notes": "erases the tape and prints 0",
+      "notes": "erases the tape and prints 0. This implementation uses three internal states: erase, print, and the halting state, qh. Can you see how to implement the same function using only two internal states?",      
       "initTape": "10001100101001",
       "alphabet": "01",
       "blankSymbol": "#",
@@ -479,8 +479,7 @@ Creates and returns a new Turing machine.
       "id": 4,
       "ownerId": 1,
       "name": "Zero function",
-      "notes": "erases the tape and prints 0",
-      "public": false,
+      "notes": "erases the tape and prints 0. This implementation uses three internal states: erase, print, and the halting state, qh. Can you see how to implement the same function using only two internal states?",      "public": false,
       "initTape": "10001100101001",
       "alphabet": "01",
       "blankSymbol": "#",
@@ -524,7 +523,7 @@ Updates and returns an existing Turing machine.
     {
       "collaboratorId": 2,
       "name": "Zero function",
-      "notes": "erases the tape and prints 0",
+      "notes": "erases the tape and prints 0. This implementation uses three internal states: erase, print, and the halting state, qh. Can you see how to implement the same function using only two internal states?",      
       "initTape": "10001100101001",
       "tape": "0"
       "alphabet": "01",
@@ -549,7 +548,7 @@ Updates and returns an existing Turing machine.
       "ownerId": 1,
       "collaboratorId": 2,
       "name": "Zero function",
-      "notes": "erases the tape and prints 0",
+      "notes": "erases the tape and prints 0. This implementation uses three internal states: erase, print, and the halting state, qh. Can you see how to implement the same function using only two internal states?",      
       "initTape": "10001100101001",
       "tape": "0"
       "alphabet": "01",
